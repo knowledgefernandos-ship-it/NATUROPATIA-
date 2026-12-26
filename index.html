@@ -1,0 +1,1736 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Raiz & Cura — Naturopatia 100% Natural</title>
+    <style>
+        /* ============================================================
+           DESIGN SYSTEM — TONS TERROSOS (VERDE MUSGO, CREME E ÂMBAR)
+           100% CSS Puro, Mobile-First estilo APK
+        ============================================================ */
+        :root {
+            --moss-950: #131d15;
+            --moss-900: #1d2d20;
+            --moss-800: #2b402f;
+            --moss-700: #3a5640;
+            --moss-600: #4c6f53;
+            --moss-200: #cad8c6;
+            --moss-100: #e7efe5;
+
+            --cream-50: #fdfbf7;
+            --cream-100: #f6f1e7;
+            --cream-200: #ebe3d3;
+            --cream-300: #dad0bc;
+
+            --amber-600: #a85f20;
+            --amber-500: #c4772e;
+            --amber-400: #d99247;
+            --amber-100: #f8e9d4;
+
+            --danger: #9e3d33;
+            --danger-bg: #f9ebe9;
+            --white: #ffffff;
+            --shadow-sm: 0 2px 10px rgba(19, 29, 21, 0.05);
+            --shadow-md: 0 8px 24px rgba(19, 29, 21, 0.10);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--cream-200);
+            color: var(--moss-900);
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Shell mobile-first estilo APK */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background-color: var(--cream-50);
+            box-shadow: 0 0 40px rgba(19, 29, 21, 0.12);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding-bottom: 82px;
+        }
+
+        /* Cabeçalho */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: linear-gradient(135deg, var(--moss-900) 0%, var(--moss-800) 100%);
+            color: var(--cream-50);
+            padding: 18px 20px 16px;
+            border-radius: 0 0 26px 26px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: rgba(196, 119, 46, 0.22);
+            border: 1px solid rgba(217, 146, 71, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .brand h1 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .brand p {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--moss-200);
+            margin-top: 2px;
+        }
+
+        .header-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--cream-50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .header-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* Conteúdo principal */
+        .app-main {
+            flex: 1;
+            padding: 18px 16px 24px;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.28s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Títulos de seção */
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--amber-100);
+            color: var(--amber-600);
+            margin-bottom: 8px;
+        }
+
+        .eyebrow-moss {
+            background: var(--moss-100);
+            color: var(--moss-800);
+        }
+
+        .section-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.48rem;
+            color: var(--moss-900);
+            line-height: 1.22;
+            margin-bottom: 4px;
+        }
+
+        .section-subtitle {
+            font-size: 0.82rem;
+            color: var(--moss-600);
+            margin-bottom: 14px;
+        }
+
+        /* Busca */
+        .search-box {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .search-box .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            color: var(--moss-600);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 13px 38px 13px 40px;
+            border-radius: 16px;
+            border: 1.5px solid var(--cream-300);
+            background: var(--white);
+            color: var(--moss-900);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--moss-600);
+            box-shadow: 0 0 0 3px rgba(76, 111, 83, 0.14);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: var(--cream-200);
+            color: var(--moss-800);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Chips horizontais */
+        .chips-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+
+        .chips-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            flex-shrink: 0;
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--cream-300);
+            background: var(--cream-100);
+            color: var(--moss-800);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .chip.active {
+            background: var(--moss-900);
+            border-color: var(--moss-900);
+            color: var(--cream-50);
+        }
+
+        .chip-amber.active {
+            background: var(--amber-500);
+            border-color: var(--amber-500);
+            color: var(--white);
+        }
+
+        /* Cards de Sintoma / Origem */
+        .cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--cream-200);
+            border-radius: var(--radius-lg);
+            padding: 15px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .card-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-emoji {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--moss-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
+            color: var(--moss-900);
+            line-height: 1.25;
+        }
+
+        .card-sub {
+            font-size: 0.74rem;
+            color: var(--moss-600);
+            margin-top: 2px;
+        }
+
+        .origin-box {
+            background: var(--moss-100);
+            border-left: 3px solid var(--moss-700);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.81rem;
+            color: var(--moss-900);
+            margin: 10px 0;
+        }
+
+        .origin-box strong {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--moss-700);
+            margin-bottom: 3px;
+        }
+
+        .tags-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0 10px;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 8px;
+            background: var(--amber-100);
+            color: var(--amber-600);
+        }
+
+        .tag-moss {
+            background: var(--moss-100);
+            color: var(--moss-800);
+        }
+
+        .protocol-steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin: 10px 0 12px;
+        }
+
+        .protocol-steps li {
+            display: flex;
+            gap: 9px;
+            font-size: 0.8rem;
+            color: var(--moss-900);
+            background: var(--cream-100);
+            padding: 9px 10px;
+            border-radius: 10px;
+        }
+
+        .step-num {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--amber-500);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* Botões */
+        .btn {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: none;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.14s ease, opacity 0.15s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--moss-900);
+            color: var(--cream-50);
+        }
+
+        .btn-amber {
+            background: var(--amber-500);
+            color: var(--white);
+        }
+
+        .btn-saved {
+            background: var(--cream-200);
+            color: var(--moss-900);
+            border: 1px solid var(--cream-300);
+        }
+
+        .btn-danger-outline {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid rgba(158, 61, 51, 0.25);
+            padding: 8px 12px;
+            width: auto;
+            font-size: 0.75rem;
+            border-radius: 10px;
+        }
+
+        /* Detalhe de ervas */
+        .herb-detail-grid {
+            display: grid;
+            gap: 7px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        .herb-detail-row {
+            background: var(--cream-100);
+            padding: 9px 11px;
+            border-radius: 10px;
+        }
+
+        .herb-detail-row strong {
+            color: var(--moss-900);
+        }
+
+        .herb-caution {
+            background: var(--amber-100);
+            border-left: 3px solid var(--amber-500);
+            padding: 9px 11px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            color: #6b3d12;
+        }
+
+        /* Timer de Cozinha */
+        .timer-card {
+            background: linear-gradient(155deg, var(--moss-900) 0%, var(--moss-800) 100%);
+            color: var(--cream-50);
+            border-radius: 24px;
+            padding: 20px 18px;
+            text-align: center;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-md);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .timer-card.timer-finished {
+            animation: pulseAlert 0.8s ease-in-out 4;
+            box-shadow: 0 0 0 4px var(--amber-400), var(--shadow-md);
+        }
+
+        @keyframes pulseAlert {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .timer-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--amber-400);
+            font-weight: 700;
+        }
+
+        .timer-display {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 3.1rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin: 6px 0 12px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-presets {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .preset-btn {
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.09);
+            color: var(--cream-50);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .preset-btn.active {
+            background: var(--amber-500);
+            border-color: var(--amber-500);
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .timer-controls .btn {
+            width: auto;
+            padding: 11px 22px;
+        }
+
+        /* Barra de progresso - Minha Cura */
+        .progress-card {
+            background: var(--moss-900);
+            color: var(--cream-50);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--amber-400), var(--amber-500));
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--cream-100);
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 7px;
+            transition: opacity 0.2s ease;
+        }
+
+        .check-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid var(--moss-600);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+            font-size: 12px;
+            color: var(--white);
+            font-weight: 800;
+        }
+
+        .check-item.done .check-box {
+            background: var(--moss-700);
+            border-color: var(--moss-700);
+        }
+
+        .check-item.done .check-text {
+            text-decoration: line-through;
+            color: var(--moss-600);
+            opacity: 0.8;
+        }
+
+        .check-text {
+            font-size: 0.8rem;
+            color: var(--moss-900);
+        }
+
+        /* Barra de Navegação Inferior */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: rgba(253, 251, 247, 0.96);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--cream-200);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 8px 12px;
+            z-index: 40;
+            box-shadow: 0 -4px 18px rgba(19, 29, 21, 0.06);
+        }
+
+        .nav-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--moss-600);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 7px 6px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 0.68rem;
+            font-weight: 700;
+            position: relative;
+            transition: all 0.18s ease;
+        }
+
+        .nav-btn .nav-ico {
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+
+        .nav-btn.active {
+            background: var(--moss-100);
+            color: var(--moss-900);
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: 2px;
+            right: 22%;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: var(--amber-500);
+            color: var(--white);
+            font-size: 0.62rem;
+            font-weight: 800;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 78px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 420px;
+            background: var(--moss-950);
+            color: var(--cream-50);
+            border: 1px solid rgba(217, 146, 71, 0.45);
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            z-index: 60;
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 32px 18px;
+            background: var(--cream-100);
+            border: 1.5px dashed var(--cream-300);
+            border-radius: var(--radius-lg);
+            color: var(--moss-700);
+            font-size: 0.85rem;
+        }
+
+        .empty-state .emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+        <!-- Cabeçalho -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">🌿</div>
+                <div>
+                    <h1>Raiz &amp; Cura</h1>
+                    <p>100% Naturopatia • 0% Químicos</p>
+                </div>
+            </div>
+            <button class="header-btn" title="Princípio da Naturopatia" onclick="showToast('Todo sintoma é um aviso natural do corpo pedindo limpeza e equilíbrio pela origem.')">
+                ✨
+            </button>
+        </header>
+
+        <!-- Área dinâmica -->
+        <main id="app-content" class="app-main"></main>
+
+        <!-- Navegação Inferior -->
+        <nav class="bottom-nav" aria-label="Navegação principal">
+            <button class="nav-btn active" id="nav-origem" onclick="switchTab('origem')">
+                <span class="nav-ico">🧭</span>
+                <span>Origem</span>
+            </button>
+            <button class="nav-btn" id="nav-ervas" onclick="switchTab('ervas')">
+                <span class="nav-ico">🍃</span>
+                <span>Ervas</span>
+            </button>
+            <button class="nav-btn" id="nav-preparos" onclick="switchTab('preparos')">
+                <span class="nav-ico">🔥</span>
+                <span>Preparos</span>
+            </button>
+            <button class="nav-btn" id="nav-minhacura" onclick="switchTab('minhacura')">
+                <span class="nav-ico">📋</span>
+                <span>Minha Cura</span>
+                <span class="nav-badge" id="saved-badge">0</span>
+            </button>
+        </nav>
+
+        <!-- Toast -->
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script>
+        /* ============================================================
+           BANCO DE DADOS 100% NATUROPÁTICO (PORTUGUÊS)
+           16 Sintomas pela Origem • 18 Ervas/Raízes • 6 Métodos
+        ============================================================ */
+        const SINTOMAS = [
+            {
+                id: 'dente',
+                titulo: 'Dor de Dentes / Gengiva',
+                emoji: '🦷',
+                atalho: 'Dor de Dentes',
+                palavras: 'dente dentes gengiva carie canal inflamacao boca inchaco',
+                origem: 'Na naturopatia, a dor de dente nasce do acúmulo de bactérias fermentativas na cavidade bucal, inflamação do nervo por estagnação de fluidos e excesso de acidez no sangue e na saliva (geralmente agravada por açúcares e má limpeza interdental).',
+                ervas: ['Cravo-da-Índia', 'Folha de Goiabeira', 'Própolis/Mel', 'Sálvia', 'Alho'],
+                protocolo: [
+                    'Alívio imediato (anestésico natural): morda suavemente 1 Cravo-da-Índia inteiro próximo ao dente dolorido por 5 minutos (ou aplique 1 gota de óleo de cravo em um algodão).',
+                    'Bochecho adstringente (3x ao dia): faça decocção de 5 Folhas de Goiabeira em 250 ml de água por 5 min, deixe amornar e bocheche por 1 minuto.',
+                    'Ação antisséptica: pingue 15 gotas de extrato de Própolis em meio copo de água morna com 1 pitada de sal integral e faça bochecho suave antes de dormir.',
+                    'Cortar imediatamente açúcar, refrigerantes e alimentos muito frios ou muito quentes até desinflamar.'
+                ]
+            },
+            {
+                id: 'garganta',
+                titulo: 'Dor de Garganta',
+                emoji: '🗣️',
+                atalho: 'Dor de Garganta',
+                palavras: 'garganta inflamada amigdalite rouquidao ardencia',
+                origem: 'Inflamação local causada por excesso de muco ácido e baixa defesa na região da orofaringe, frequentemente desencadeada por choque térmico, boca seca ou sobrecarga de resíduos respiratórios.',
+                ervas: ['Sálvia', 'Própolis/Mel', 'Gengibre', 'Cravo-da-Índia', 'Barbatimão'],
+                protocolo: [
+                    'Gargarejo morno (3x ao dia): infusão forte de Sálvia com 1 pitada de sal integral (ou decocção leve de casca de Barbatimão).',
+                    'Tônico calmante: misture 1 colher de Mel puro, 15 gotas de Própolis e algumas gotas de limão; deixe descer devagar pela garganta.',
+                    'Ao longo do dia: beba chá morno de Gengibre com 3 Cravos-da-Índia.'
+                ]
+            },
+            {
+                id: 'ouvido',
+                titulo: 'Dor de Ouvido',
+                emoji: '👂',
+                atalho: 'Dor de Ouvido',
+                palavras: 'ouvido otite zumbido pressao ouvido inflamado',
+                origem: 'Congestão de muco e umidade interna acumulada na tuba auditiva (ligada ao nariz e garganta), geralmente associada a laticínios em excesso, vento frio direto ou resfriado mal drenado.',
+                ervas: ['Alho', 'Alecrim', 'Camomila', 'Eucalipto'],
+                protocolo: [
+                    'Compressa morna externa: aqueça um pano de algodão com infusão forte de Camomila ou Alecrim e apoie do lado de fora do ouvido por 15 min (puxa a dor e drena a umidade).',
+                    'Vapor de abertura: inale vapor morno com folhas de Eucalipto para desobstruir o canal entre o nariz e o ouvido.',
+                    'Elimine leite e derivados por 7 dias para secar o muco interno.'
+                ]
+            },
+            {
+                id: 'tosse',
+                titulo: 'Tosse & Catarro',
+                emoji: '🌬️',
+                atalho: 'Tosse & Catarro',
+                palavras: 'tosse catarro peito cheio bronquite secrecao pulmao',
+                origem: 'Excesso de muco espesso acumulado nos pulmões e brônquios que o corpo tenta expulsar para fora através do reflexo da tosse.',
+                ervas: ['Eucalipto', 'Gengibre', 'Hortelã', 'Própolis/Mel', 'Cravo-da-Índia'],
+                protocolo: [
+                    'Xarope natural: em pote de vidro, alterne rodelas de Gengibre, 1 dente de Alho e 3 Cravos cobertos com Mel puro; descanse 12h e tome 1 colher 3x ao dia.',
+                    'Inalação: 5 folhas de Eucalipto ou Hortelã em água fervente; cubra a cabeça com toalha e respire o vapor por 10 min.',
+                    'Beba bastante água morna durante o dia para soltar o catarro.'
+                ]
+            },
+            {
+                id: 'queimaduras',
+                titulo: 'Queimaduras e Cortes',
+                emoji: '🩹',
+                atalho: 'Queimaduras',
+                palavras: 'queimadura corte ferida arranhao cicatrizacao pele',
+                origem: 'Agressão direta à barreira protetora da pele; na visão naturopata, a cura depende de resfriar o calor excessivo, manter o local livre de germes e fornecer nutrientes regeneradores direto no tecido.',
+                ervas: ['Babosa/Aloe Vera', 'Barbatimão', 'Copaíba', 'Própolis/Mel', 'Camomila'],
+                protocolo: [
+                    'Lave o local imediatamente com água limpa e fresca por alguns minutos.',
+                    'Para queimaduras leves: aplique o gel puro da Babosa (Aloe Vera) bem lavado sobre a pele limpa 2 a 3x ao dia.',
+                    'Para cortes superficiais: lave com decocção morna de Barbatimão (cicatrizante) ou aplique 1 a 2 gotas de óleo de Copaíba ou Própolis.',
+                    'Cubra apenas se necessário com gaze limpa de algodão.'
+                ]
+            },
+            {
+                id: 'sinusite',
+                titulo: 'Sinusite',
+                emoji: '🤧',
+                atalho: 'Sinusite',
+                palavras: 'sinusite nariz entupido rinite coriza face pesada',
+                origem: 'Inflamação e estagnação de secreções nos seios da face, normalmente alimentada por ar seco, poeira e alimentos formadores de muco (açúcar branco e laticínios).',
+                ervas: ['Eucalipto', 'Hortelã', 'Gengibre', 'Camomila', 'Alho'],
+                protocolo: [
+                    'Inalação profunda (2x ao dia): água fervente com Eucalipto e Hortelã sob toalha por 8 a 10 min.',
+                    'Compressa quente no rosto: pano morno embebido em chá forte de Camomila sobre a testa e maçãs do rosto por 10 min.',
+                    'Tome chá morno de Gengibre com Alho pela manhã para drenar o muco.'
+                ]
+            },
+            {
+                id: 'urinaria',
+                titulo: 'Infecção Urinária',
+                emoji: '💧',
+                atalho: 'Infecção Urinária',
+                palavras: 'urinaria cistite ardencia urina rins bexiga',
+                origem: 'Acidez elevada e estagnação da urina no canal urinário por pouca ingestão de água pura, permitindo a proliferação de bactérias no trato inferior.',
+                ervas: ['Cavalinha', 'Camomila', 'Copaíba', 'Alho'],
+                protocolo: [
+                    'Lavagem natural: tome 3 xícaras ao dia de infusão de Cavalinha (forte diurético natural) + 2 litros de água pura.',
+                    'Banho de assento morno (alívio imediato): infusão forte de Camomila em bacia por 15 min.',
+                    'Corte totalmente açúcar, café e refrigerantes até a urina ficar clara e sem ardência.'
+                ]
+            },
+            {
+                id: 'costas',
+                titulo: 'Dor nas Costas / Ciático',
+                emoji: '🦴',
+                atalho: 'Dor nas Costas',
+                palavras: 'costas lombar ciatico coluna nervo musculo travado',
+                origem: 'Tensão muscular profunda, inflamação de nervos e acúmulo de "frio e umidade" na região lombar, agravados por má postura e sedentarismo ou esforço excessivo.',
+                ervas: ['Arnica', 'Cúrcuma/Açafrão-da-terra', 'Gengibre', 'Copaíba', 'Alecrim'],
+                protocolo: [
+                    'Massagem externa (2x ao dia): aplique óleo de Copaíba ou compressa morna de Arnica com Alecrim diretamente no local (nunca ingerir Arnica).',
+                    'Desinflamação interna: tome 1 xícara de decocção de Cúrcuma + Gengibre pela manhã com uma pitada de pimenta-do-reino.',
+                    'Faça alongamentos leves dos quadris e evite vento frio direto na lombar.'
+                ]
+            },
+            {
+                id: 'estomago',
+                titulo: 'Dor de Estômago / Gastrite',
+                emoji: '🔥',
+                atalho: 'Estômago',
+                palavras: 'estomago gastrite azia queimacao ulcera refluxo',
+                origem: 'Inflamação da mucosa gástrica e enfraquecimento do fogo digestivo, gerados por excesso de alimentos ácidos, líquidos gelados nas refeições, café em jejum e estresse.',
+                ervas: ['Babosa/Aloe Vera', 'Camomila', 'Boldo', 'Erva-doce'],
+                protocolo: [
+                    'Em jejum: 1 colher de sopa do gel transparente da Babosa batido em 100 ml de água natural (cicatriza a parede do estômago).',
+                    '20 min antes do almoço e jantar: infusão morna de Camomila ou Erva-doce.',
+                    'Evite beber líquidos gelados durante as refeições e mastigue lentamente cada garfada.'
+                ]
+            },
+            {
+                id: 'cabeca',
+                titulo: 'Dor de Cabeça / Enxaqueca',
+                emoji: '🤕',
+                atalho: 'Dor de Cabeça',
+                palavras: 'cabeca enxaqueca tensao enjoo pressao testa',
+                origem: 'Tensão nos vasos sanguíneos da cabeça, desidratação, sobrecarga do fígado ou estagnação de energia emocional no pescoço e ombros.',
+                ervas: ['Hortelã', 'Camomila', 'Alecrim', 'Gengibre', 'Boldo'],
+                protocolo: [
+                    'Têmporas: massageie suavemente as têmporas e a nuca com chá forte frio ou folha macerada de Hortelã.',
+                    'Beba 2 copos de água pura em temperatura ambiente imediatamente.',
+                    'Se a dor vier após comida pesada: tome infusão morna de Boldo ou Camomila com Gengibre.'
+                ]
+            },
+            {
+                id: 'insonia',
+                titulo: 'Insônia / Ansiedade',
+                emoji: '🌙',
+                atalho: 'Insônia',
+                palavras: 'insonia sono ansiedade nervosismo estresse agitacao',
+                origem: 'Excesso de calor e estimulação mental no sistema nervoso central, falta de aterramento da energia e consumo tardio de estimulantes ou luz artificial.',
+                ervas: ['Camomila', 'Erva-doce', 'Hortelã', 'Alecrim'],
+                protocolo: [
+                    '20h30 (Escalda-pés): bacia com água morna, 2 colheres de sal integral e um punhado de Alecrim ou Camomila por 15 min (puxa a agitação da cabeça para os pés).',
+                    '21h30: tome 1 xícara de infusão morna de Camomila com Erva-doce bem abafada.',
+                    'Evite telas e luz forte 1 hora antes de dormir.'
+                ]
+            },
+            {
+                id: 'febre',
+                titulo: 'Febre',
+                emoji: '🌡️',
+                atalho: 'Febre',
+                palavras: 'febre temperatura alta calafrio quente suor',
+                origem: 'Na naturopatia, a febre é uma resposta inteligente de defesa do corpo elevando o calor para eliminar toxinas e invasores. O objetivo é apoiar a transpiração e evitar o superaquecimento.',
+                ervas: ['Camomila', 'Hortelã', 'Gengibre', 'Eucalipto'],
+                protocolo: [
+                    'Compressa fresca: pano limpo molhado em água fresca com chá de Camomila ou Hortelã sobre a testa, pulsos e panturrilhas.',
+                    'Hidratação constante: água pura e chá morno de Camomila ou Gengibre leve para ajudar o corpo a suar naturalmente.',
+                    'Repouso absoluto em ambiente ventilado e alimentação apenas líquida/leve (caldos de legumes).'
+                ]
+            },
+            {
+                id: 'gota',
+                titulo: 'Gota / Ácido Úrico',
+                emoji: '🦶',
+                atalho: 'Ácido Úrico',
+                palavras: 'gota acido urico junta dedao inchaco artrite inflamacao',
+                origem: 'Acúmulo de cristais ácidos nas articulações devido à sobrecarga renal e hepática, provocada por excesso de carnes vermelhas, embutidos, açúcar e álcool.',
+                ervas: ['Cavalinha', 'Cúrcuma/Açafrão-da-terra', 'Cúrcuma', 'Alho', 'Alecrim'],
+                protocolo: [
+                    'Limpeza renal: 2 xícaras ao dia de infusão de Cavalinha para eliminar o excesso de ácido úrico pela urina.',
+                    'Anti-inflamatório diário: decocção de Cúrcuma com uma pitada de pimenta-do-reino pela manhã.',
+                    'Compressa local morna com chá forte de Alecrim sobre a articulação inchada.'
+                ]
+            },
+            {
+                id: 'digestao',
+                titulo: 'Má Digestão / Gases',
+                emoji: '🫃',
+                atalho: 'Má Digestão',
+                palavras: 'digestao gases estufamento barriga inchada colica empachamento',
+                origem: 'Fermentação excessiva dos alimentos no intestino por enzimas fracas, excesso de misturas na mesma refeição ou ingestão de água durante a comida.',
+                ervas: ['Erva-doce', 'Boldo', 'Hortelã', 'Gengibre'],
+                protocolo: [
+                    'Após refeição pesada: tome infusão morna de Boldo ou Erva-doce (dissolve gases e estimula a bile).',
+                    'Para estufamento imediato: mastigue devagar 1 colher de café de sementes de Erva-doce.',
+                    'Faça uma caminhada leve de 10 minutos para ativar o movimento natural do intestino.'
+                ]
+            },
+            {
+                id: 'cansaco',
+                titulo: 'Cansaço / Fadiga',
+                emoji: '⚡',
+                atalho: 'Cansaço',
+                palavras: 'cansaco fadiga fraqueza sono energia desanimo',
+                origem: 'Esgotamento das reservas de energia vital por sono de má qualidade, má absorção intestinal, desidratação ou excesso de toxinas no fígado.',
+                ervas: ['Alecrim', 'Gengibre', 'Cúrcuma/Açafrão-da-terra', 'Hortelã'],
+                protocolo: [
+                    'Despertar natural: 1 copo de água morna com limão ao acordar.',
+                    'Manhã: infusão estimulante de Alecrim com 2 rodelas finas de Gengibre (acorda a mente sem esgotar os nervos).',
+                    'Exponha-se a 15 minutos de sol da manhã e priorize alimentos frescos e verdes.'
+                ]
+            },
+            {
+                id: 'cabelo',
+                titulo: 'Queda de Cabelo',
+                emoji: '🪮',
+                atalho: 'Queda de Cabelo',
+                palavras: 'cabelo queda caspa fios fracos couro cabeludo calvicie',
+                origem: 'Circulação reduzida no couro cabeludo, estresse contínuo ou sangue pobre em minerais devido a sobrecarga digestiva e hepática.',
+                ervas: ['Alecrim', 'Babosa/Aloe Vera', 'Cavalinha', 'Cravo-da-Índia'],
+                protocolo: [
+                    'Tônico capilar (3x/semana): infusão forte de Alecrim com 8 Cravos-da-Índia; coe, deixe esfriar e massageie o couro cabeludo por 5 min.',
+                    'Hidratação semanal: aplique o gel puro da Babosa direto na raiz por 30 min antes de lavar.',
+                    'Uso interno: chá de Cavalinha (rica em silício natural para fortalecer os fios).'
+                ]
+            }
+        ];
+
+        const ERVAS = [
+            {
+                id: 'cravo',
+                nome: 'Cravo-da-Índia',
+                cientifico: 'Syzygium aromaticum',
+                categoria: 'Especiaria',
+                parte: 'Botão floral seco',
+                propriedades: ['Analgésica local', 'Antisséptica', 'Anti-inflamatória', 'Aquecedora'],
+                uso: 'Morder suavemente para dor de dente, ou decocção leve (3 a 5 cravos em 250 ml de água por 5 min).',
+                cuidados: 'Usar em pequenas doses. Gestantes devem evitar uso medicinal concentrado.'
+            },
+            {
+                id: 'goiabeira',
+                nome: 'Folha de Goiabeira',
+                cientifico: 'Psidium guajava',
+                categoria: 'Folha',
+                parte: 'Folhas verdes ou secas',
+                propriedades: ['Adstringente', 'Antibacteriana', 'Cicatrizante', 'Anti-inflamatória'],
+                uso: 'Decocção de 5 folhas em 250 ml de água por 5 min para bochechos em dor de dente/gengiva ou chá para intestino solto.',
+                cuidados: 'Pode ressecar o intestino se consumida em excesso por vários dias.'
+            },
+            {
+                id: 'eucalipto',
+                nome: 'Eucalipto',
+                cientifico: 'Eucalyptus globulus',
+                categoria: 'Folha',
+                parte: 'Folhas aromáticas',
+                propriedades: ['Expectorante', 'Descongestionante', 'Antisséptica'],
+                uso: 'Ideal para inalação a vapor (5 folhas em água fervente por 10 min) para sinusite, tosse e ouvido.',
+                cuidados: 'Não ingerir óleo essencial puro. Evitar inalações muito fortes em bebês.'
+            },
+            {
+                id: 'cavalinha',
+                nome: 'Cavalinha',
+                cientifico: 'Equisetum arvense',
+                categoria: 'Folha/Haste',
+                parte: 'Partes aéreas secas',
+                propriedades: ['Diurética', 'Remineralizante', 'Depurativa'],
+                uso: 'Infusão de 1 colher de sopa em 250 ml de água por 10 min para infecção urinária, ácido úrico e unhas/cabelos.',
+                cuidados: 'Evitar em casos de insuficiência renal grave ou pressão muito baixa.'
+            },
+            {
+                id: 'barbatimao',
+                nome: 'Barbatimão',
+                cientifico: 'Stryphnodendron adstringens',
+                categoria: 'Casca',
+                parte: 'Casca do tronco',
+                propriedades: ['Cicatrizante potente', 'Adstringente', 'Antisséptica'],
+                uso: 'Decocção de 1 colher de sopa da casca em 500 ml de água por 10 min para lavagens externas, cortes e gargarejos.',
+                cuidados: 'Priorizar uso externo/tópico. Gestantes devem evitar.'
+            },
+            {
+                id: 'salvia',
+                nome: 'Sálvia',
+                cientifico: 'Salvia officinalis',
+                categoria: 'Folha',
+                parte: 'Folhas frescas ou secas',
+                propriedades: ['Antisséptica bucal', 'Anti-inflamatória', 'Digestiva'],
+                uso: 'Infusão de 1 colher de sopa em 250 ml de água por 8 min para gargarejos (garganta) e bochechos (gengiva).',
+                cuidados: 'Evitar uso interno contínuo durante gestação e amamentação.'
+            },
+            {
+                id: 'gengibre',
+                nome: 'Gengibre',
+                cientifico: 'Zingiber officinale',
+                categoria: 'Raiz',
+                parte: 'Rizoma fresco ou seco',
+                propriedades: ['Anti-inflamatória', 'Termogênica', 'Imunoestimulante', 'Digestiva'],
+                uso: 'Decocção de 3 a 4 fatias finas em 250 ml de água por 8 min com panela tampada.',
+                cuidados: 'Moderar em casos de gastrite aguda ativa ou hipertensão descontrolada.'
+            },
+            {
+                id: 'curcuma',
+                nome: 'Cúrcuma / Açafrão-da-terra',
+                cientifico: 'Curcuma longa',
+                categoria: 'Raiz',
+                parte: 'Rizoma ralado ou em pó puro',
+                propriedades: ['Anti-inflamatória', 'Depurativa do fígado', 'Antioxidante'],
+                uso: 'Decocção de 1 colher de chá em 250 ml por 5 min com uma pitada de pimenta-do-reino preta.',
+                cuidados: 'Cautela em pessoas com cálculos biliares.'
+            },
+            {
+                id: 'camomila',
+                nome: 'Camomila',
+                cientifico: 'Matricaria chamomilla',
+                categoria: 'Flor',
+                parte: 'Flores secas',
+                propriedades: ['Calmante', 'Digestiva', 'Anti-inflamatória', 'Antiespasmódica'],
+                uso: 'Infusão tampada por 5 min (nunca ferver as flores). Ótima para chá, compressas e banho de assento.',
+                cuidados: 'Planta muito segura; observar apenas alergia rara a margaridas.'
+            },
+            {
+                id: 'hortela',
+                nome: 'Hortelã',
+                cientifico: 'Mentha piperita',
+                categoria: 'Folha',
+                parte: 'Folhas frescas ou secas',
+                propriedades: ['Descongestionante', 'Digestiva', 'Refrescante', 'Analgésica suave'],
+                uso: 'Infusão por 5 min tampada, inalação a vapor ou massagem suave nas têmporas.',
+                cuidados: 'Evitar em excesso em refluxo severo.'
+            },
+            {
+                id: 'alecrim',
+                nome: 'Alecrim',
+                cientifico: 'Salvia rosmarinus',
+                categoria: 'Folha',
+                parte: 'Ramos e folhas',
+                propriedades: ['Energética', 'Circulatória', 'Tônica capilar', 'Digestiva'],
+                uso: 'Infusão por 5 a 8 min para memória/cansaço, compressas musculares ou tônico capilar.',
+                cuidados: 'Evitar beber à noite (pode tirar o sono).'
+            },
+            {
+                id: 'boldo',
+                nome: 'Boldo',
+                cientifico: 'Peumus boldus',
+                categoria: 'Folha',
+                parte: 'Folhas frescas ou secas',
+                propriedades: ['Digestiva', 'Protetora do fígado', 'Elimina gases'],
+                uso: 'Infusão rápida (3 a 5 min) ou maceração a frio de 2 folhas frescas em água.',
+                cuidados: 'Não usar de forma contínua por mais de 7 dias seguidos. Contraindicado na gravidez.'
+            },
+            {
+                id: 'alho',
+                nome: 'Alho',
+                cientifico: 'Allium sativum',
+                categoria: 'Raiz/Bulbo',
+                parte: 'Dentes frescos',
+                propriedades: ['Antibacteriana natural', 'Imunoestimulante', 'Cardiovascular'],
+                uso: 'Amassar 1 dente e descansar 5 min ao ar (ativa a alicina); consumir com água/limão ou mel.',
+                cuidados: 'Moderar em casos de úlcera ou estômago muito sensível.'
+            },
+            {
+                id: 'babosa',
+                nome: 'Babosa / Aloe Vera',
+                cientifico: 'Aloe barbadensis',
+                categoria: 'Folha/Gel',
+                parte: 'Gel transparente interno',
+                propriedades: ['Cicatrizante', 'Regeneradora', 'Calmante de mucosas'],
+                uso: 'Deixar escorrer a seiva amarela (aloína) por 2h, lavar bem o gel e aplicar na pele/cabelo ou bater 1 colher em água.',
+                cuidados: 'Nunca ingerir a casca verde ou a seiva amarela.'
+            },
+            {
+                id: 'ervadoce',
+                nome: 'Erva-doce',
+                cientifico: 'Pimpinella anisum',
+                categoria: 'Semente',
+                parte: 'Sementes aromáticas',
+                propriedades: ['Antigases', 'Calmante', 'Digestiva'],
+                uso: 'Infusão de 1 colher de chá das sementes levemente amassadas em 250 ml por 5 min.',
+                cuidados: 'Muito suave e segura para o uso diário.'
+            },
+            {
+                id: 'arnica',
+                nome: 'Arnica',
+                cientifico: 'Arnica montana',
+                categoria: 'Flor/Folha',
+                parte: 'Flores secas',
+                propriedades: ['Anti-inflamatória muscular', 'Alivia hematomas', 'Circulatória'],
+                uso: 'Exclusivamente externo: compressas e cataplasmas com infusão forte sobre dores nas costas ou batidas.',
+                cuidados: 'NUNCA ingerir. Não aplicar sobre feridas abertas.'
+            },
+            {
+                id: 'propolis',
+                nome: 'Própolis / Mel',
+                cientifico: 'Resina apícola natural',
+                categoria: 'Óleo/Resina',
+                parte: 'Extrato puro e mel cru',
+                propriedades: ['Antibiótica natural', 'Cicatrização', 'Imunidade', 'Analgésica suave'],
+                uso: '10 a 20 gotas de própolis em água morna para bochechos, gargarejos ou com mel para tosse.',
+                cuidados: 'Não dar mel cru para crianças menores de 1 ano.'
+            },
+            {
+                id: 'copaiba',
+                nome: 'Copaíba',
+                cientifico: 'Copaifera langsdorffii',
+                categoria: 'Óleo/Resina',
+                parte: 'Óleo-resina puro da árvore',
+                propriedades: ['Anti-inflamatória profunda', 'Cicatrizante', 'Antibacteriana'],
+                uso: 'Uso tópico (2 a 3 gotas direto na pele ou massagem em dores lombares/articulares).',
+                cuidados: 'Usar sempre óleo 100% puro e em pequenas quantidades.'
+            }
+        ];
+
+        const METODOS_PREPARO = [
+            {
+                nome: 'Infusão',
+                emoji: '☕',
+                tempo: 5,
+                indicado: 'Folhas, flores e sementes delicadas (Camomila, Hortelã, Sálvia, Alecrim, Erva-doce, Cavalinha).',
+                passos: [
+                    'Aqueça a água até aparecerem as primeiras bolhas (sem ferver forte).',
+                    'Desligue o fogo, adicione as ervas e TAMPE imediatamente.',
+                    'Aguarde de 5 a 10 minutos para extrair os óleos essenciais, coe e tome morno.'
+                ]
+            },
+            {
+                nome: 'Decocção',
+                emoji: '🍲',
+                tempo: 10,
+                indicado: 'Raízes, cascas e folhas duras (Gengibre, Cúrcuma, Barbatimão, Folha de Goiabeira, Cravo).',
+                passos: [
+                    'Coloque a planta picada junto com a água fria na panela.',
+                    'Leve ao fogo até ferver, depois abaixe o fogo e cozinhe tampado por 8 a 15 minutos.',
+                    'Desligue, deixe amornar por 5 minutos, coe e utilize.'
+                ]
+            },
+            {
+                nome: 'Cataplasma',
+                emoji: '🌿',
+                tempo: 15,
+                indicado: 'Dores nas costas, juntas inchadas, hematomas e picadas (Arnica, Alecrim, Argila).',
+                passos: [
+                    'Prepare uma infusão ou decocção concentrada (ou amasse ervas frescas com pouca água morna).',
+                    'Umedeça um pano limpo de algodão e aplique sobre a região dolorida.',
+                    'Cubra com pano seco e deixe agir por 15 minutos.'
+                ]
+            },
+            {
+                nome: 'Bochecho / Gargarejo',
+                emoji: '🦷',
+                tempo: 3,
+                indicado: 'Dor de dente, gengiva inchada e dor de garganta (Folha de Goiabeira, Sálvia, Cravo, Própolis).',
+                passos: [
+                    'Prepare o chá concentrado e espere ficar morno (nunca quente demais).',
+                    'Adicione 1 pitada de sal integral ou 15 gotas de própolis.',
+                    'Faça bochechos/gargarejos vigorosos por 30 segundos a 1 minuto e cuspa.'
+                ]
+            },
+            {
+                nome: 'Inalação / Vapor',
+                emoji: '💨',
+                tempo: 10,
+                indicado: 'Sinusite, tosse, catarro e congestão de ouvido (Eucalipto, Hortelã, Alecrim).',
+                passos: [
+                    'Coloque água fervente em uma tigela funda e adicione as folhas aromáticas.',
+                    'Sente-se, cubra a cabeça e a tigela com uma toalha formando uma tenda.',
+                    'Respire devagar pelo nariz e boca por 8 a 10 minutos.'
+                ]
+            },
+            {
+                nome: 'Maceração',
+                emoji: '💧',
+                tempo: 15,
+                indicado: 'Plantas sensíveis ao calor (Boldo fresco, Alho em água, Babosa).',
+                passos: [
+                    'Amasse suavemente a planta fresca ou coloque em água em temperatura ambiente.',
+                    'Tampe e deixe descansar (de 15 minutos até a noite inteira para o alho).',
+                    'Coe e consuma em temperatura natural, sem aquecer.'
+                ]
+            }
+        ];
+
+        /* ============================================================
+           ESTADO DO APP & PERSISTÊNCIA (localStorage)
+        ============================================================ */
+        const STORAGE_KEY = 'raiz_e_cura_app_v2';
+        let currentTab = 'origem';
+        let buscaSintoma = '';
+        let buscaErva = '';
+        let filtroCategoriaErva = 'Todas';
+
+        let savedProtocols = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+        function persistData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedProtocols));
+            updateBadge();
+        }
+
+        function updateBadge() {
+            const badge = document.getElementById('saved-badge');
+            if (savedProtocols.length > 0) {
+                badge.textContent = savedProtocols.length;
+                badge.style.display = 'flex';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        /* ============================================================
+           CRONÔMETRO DE COZINHA + ALERTA SONORO (Web Audio API)
+        ============================================================ */
+        let timerInterval = null;
+        let timerTotalSec = 300; // 5 min padrão
+        let timerRemainSec = 300;
+        let timerRunning = false;
+
+        function playChime() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const notes = [523.25, 659.25, 783.99];
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.22);
+                    gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.22);
+                    gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + i * 0.22 + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.22 + 0.55);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.22);
+                    osc.stop(ctx.currentTime + i * 0.22 + 0.6);
+                });
+            } catch (e) {
+                // Caso navegador bloqueie áudio
+            }
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function setPreset(min) {
+            pauseTimer();
+            timerTotalSec = min * 60;
+            timerRemainSec = timerTotalSec;
+            const card = document.getElementById('timer-card');
+            if (card) card.classList.remove('timer-finished');
+            updateTimerUI();
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.classList.toggle('active', Number(btn.dataset.min) === min);
+            });
+        }
+
+        function toggleTimer() {
+            if (timerRunning) {
+                pauseTimer();
+            } else {
+                if (timerRemainSec <= 0) timerRemainSec = timerTotalSec;
+                const card = document.getElementById('timer-card');
+                if (card) card.classList.remove('timer-finished');
+                timerRunning = true;
+                updateTimerUI();
+                timerInterval = setInterval(() => {
+                    if (timerRemainSec > 0) {
+                        timerRemainSec--;
+                        updateTimerUI();
+                    } else {
+                        pauseTimer();
+                        playChime();
+                        const c = document.getElementById('timer-card');
+                        if (c) c.classList.add('timer-finished');
+                        showToast('⏰ Tempo finalizado! Seu preparo natural está pronto.');
+                    }
+                }, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            updateTimerUI();
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerRemainSec = timerTotalSec;
+            const card = document.getElementById('timer-card');
+            if (card) card.classList.remove('timer-finished');
+            updateTimerUI();
+        }
+
+        function updateTimerUI() {
+            const disp = document.getElementById('timer-display');
+            const toggle = document.getElementById('timer-toggle');
+            if (disp) disp.textContent = formatTime(timerRemainSec);
+            if (toggle) toggle.innerHTML = timerRunning ? '⏸ Pausar' : '▶ Iniciar';
+        }
+
+        /* ============================================================
+           NAVEGAÇÃO & TOAST
+        ============================================================ */
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            const active = document.getElementById(`nav-${tab}`);
+            if (active) active.classList.add('active');
+            renderTab();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.style.display = 'block';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3200);
+        }
+
+        function renderTab() {
+            const main = document.getElementById('app-content');
+            main.classList.remove('fade-in');
+            void main.offsetWidth;
+            main.classList.add('fade-in');
+
+            if (currentTab === 'origem') renderOrigem(main);
+            else if (currentTab === 'ervas') renderErvas(main);
+            else if (currentTab === 'preparos') renderPreparos(main);
+            else if (currentTab === 'minhacura') renderMinhaCura(main);
+        }
+
+        /* ============================================================
+           ABA 1: ORIGEM (BUSCA INTELIGENTE + CHIPS + 16 SINTOMAS)
+        ============================================================ */
+        function renderOrigem(container) {
+            const atalhos = ['Dor de Dentes', 'Dor de Garganta', 'Tosse & Catarro', 'Estômago', 'Dor de Cabeça', 'Insônia', 'Dor nas Costas', 'Sinusite'];
+
+            container.innerHTML = `
+                <span class="eyebrow">Diagnóstico pela Origem</span>
+                <h2 class="section-title">Qual sintoma você deseja tratar na raiz?</h2>
+                <p class="section-subtitle">100% plantas, raízes e preparos naturais — zero químicos.</p>
+
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="sintoma-search" class="search-input"
+                           placeholder="Ex: dor de dente, garganta, tosse, costas..."
+                           value="${buscaSintoma}"
+                           oninput="onSearchSintoma(this.value)">
+                    <button id="sintoma-clear" class="search-clear" onclick="onSearchSintoma('')">✕</button>
+                </div>
+
+                <div class="chips-row">
+                    ${atalhos.map(a => `
+                        <button class="chip ${buscaSintoma.toLowerCase() === a.toLowerCase() ? 'active' : ''}"
+                                onclick="onSearchSintoma('${a}')">${a}</button>
+                    `).join('')}
+                </div>
+
+                <div id="sintomas-list" class="cards-list"></div>
+            `;
+            renderSintomasList();
+        }
+
+        function onSearchSintoma(val) {
+            buscaSintoma = val;
+            const input = document.getElementById('sintoma-search');
+            if (input && input.value !== val) input.value = val;
+            const clearBtn = document.getElementById('sintoma-clear');
+            if (clearBtn) clearBtn.style.display = val ? 'flex' : 'none';
+            renderSintomasList();
+        }
+
+        function renderSintomasList() {
+            const list = document.getElementById('sintomas-list');
+            if (!list) return;
+            const clearBtn = document.getElementById('sintoma-clear');
+            if (clearBtn) clearBtn.style.display = buscaSintoma ? 'flex' : 'none';
+
+            const q = buscaSintoma.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const filtrados = SINTOMAS.filter(s => {
+                if (!q) return true;
+                const haystack = `${s.titulo} ${s.atalho} ${s.palavras} ${s.ervas.join(' ')}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                return haystack.includes(q);
+            });
+
+            if (filtrados.length === 0) {
+                list.innerHTML = `<div class="empty-state"><span class="emoji">🌱</span>Nenhum sintoma encontrado para "<strong>${buscaSintoma}</strong>". Tente palavras simples como <em>dente</em>, <em>garganta</em> ou <em>tosse</em>.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtrados.map(s => {
+                const isSaved = savedProtocols.some(p => p.id === s.id);
+                return `
+                    <article class="card">
+                        <div class="card-header">
+                            <div class="card-title-wrap">
+                                <div class="card-emoji">${s.emoji}</div>
+                                <div>
+                                    <h3 class="card-title">${s.titulo}</h3>
+                                    <p class="card-sub">Protocolo naturopata completo</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="origin-box">
+                            <strong>Origem Naturopata</strong>
+                            ${s.origem}
+                        </div>
+
+                        <div class="tags-wrap">
+                            ${s.ervas.map(e => `<span class="tag">🌿 ${e}</span>`).join('')}
+                        </div>
+
+                        <ol class="protocol-steps">
+                            ${s.protocolo.map((step, i) => `
+                                <li>
+                                    <span class="step-num">${i + 1}</span>
+                                    <span>${step}</span>
+                                </li>
+                            `).join('')}
+                        </ol>
+
+                        <button class="btn ${isSaved ? 'btn-saved' : 'btn-primary'}" onclick="toggleSaveProtocol('${s.id}')">
+                            ${isSaved ? '✅ Salvo na Minha Cura' : '➕ Salvar na Minha Cura'}
+                        </button>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleSaveProtocol(id) {
+            const idx = savedProtocols.findIndex(p => p.id === id);
+            if (idx === -1) {
+                const s = SINTOMAS.find(item => item.id === id);
+                if (!s) return;
+                savedProtocols.push({
+                    id: s.id,
+                    titulo: s.titulo,
+                    emoji: s.emoji,
+                    steps: s.protocolo.map(texto => ({ texto, feito: false }))
+                });
+                showToast(`"${s.titulo}" salvo na aba Minha Cura!`);
+            } else {
+                savedProtocols.splice(idx, 1);
+                showToast('Protocolo removido da Minha Cura.');
+            }
+            persistData();
+            if (currentTab === 'origem') renderSintomasList();
+            else if (currentTab === 'minhacura') renderMinhaCura(document.getElementById('app-content'));
+        }
+
+        /* ============================================================
+           ABA 2: ERVAS (18 PLANTAS MEDICINAIS)
+        ============================================================ */
+        function renderErvas(container) {
+            const categorias = ['Todas', 'Folha', 'Raiz', 'Casca', 'Flor', 'Especiaria', 'Semente', 'Óleo/Resina'];
+            container.innerHTML = `
+                <span class="eyebrow eyebrow-moss">Enciclopédia Botânica</span>
+                <h2 class="section-title">Ervas, Raízes &amp; Cascas</h2>
+                <p class="section-subtitle">18 plantas essenciais com nome científico, uso e cuidados.</p>
+
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input"
+                           placeholder="Buscar erva, raiz ou propriedade..."
+                           value="${buscaErva}"
+                           oninput="buscaErva = this.value; renderErvasList();">
+                </div>
+
+                <div class="chips-row">
+                    ${categorias.map(cat => `
+                        <button class="chip chip-amber ${filtroCategoriaErva === cat ? 'active' : ''}"
+                                onclick="filtroCategoriaErva='${cat}'; renderErvas(document.getElementById('app-content'));">${cat}</button>
+                    `).join('')}
+                </div>
+
+                <div id="ervas-list" class="cards-list"></div>
+            `;
+            renderErvasList();
+        }
+
+        function renderErvasList() {
+            const list = document.getElementById('ervas-list');
+            if (!list) return;
+            const q = buscaErva.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+            const filtradas = ERVAS.filter(e => {
+                const matchCat = filtroCategoriaErva === 'Todas' || e.categoria.toLowerCase().includes(filtroCategoriaErva.toLowerCase());
+                const hay = `${e.nome} ${e.cientifico} ${e.categoria} ${e.propriedades.join(' ')} ${e.uso}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                return matchCat && (!q || hay.includes(q));
+            });
+
+            if (filtradas.length === 0) {
+                list.innerHTML = `<div class="empty-state"><span class="emoji">🍃</span>Nenhuma planta encontrada para essa busca.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtradas.map(e => `
+                <article class="card">
+                    <div class="card-header">
+                        <div>
+                            <span class="tag tag-moss">${e.categoria}</span>
+                            <h3 class="card-title" style="margin-top:6px;">${e.nome}</h3>
+                            <p class="card-sub"><em>${e.cientifico}</em></p>
+                        </div>
+                    </div>
+
+                    <div class="tags-wrap">
+                        ${e.propriedades.map(p => `<span class="tag">${p}</span>`).join('')}
+                    </div>
+
+                    <div class="herb-detail-grid">
+                        <div class="herb-detail-row"><strong>Parte usada:</strong> ${e.parte}</div>
+                        <div class="herb-detail-row"><strong>Modo de uso:</strong> ${e.uso}</div>
+                        <div class="herb-caution"><strong>Cuidados naturais:</strong> ${e.cuidados}</div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /* ============================================================
+           ABA 3: PREPAROS + CRONÔMETRO DE COZINHA INTERATIVO
+        ============================================================ */
+        function renderPreparos(container) {
+            container.innerHTML = `
+                <span class="eyebrow">Guia Prático</span>
+                <h2 class="section-title">Métodos de Preparo &amp; Timer</h2>
+                <p class="section-subtitle">O tempo exato preserva a força medicinal de cada planta.</p>
+
+                <div class="timer-card" id="timer-card">
+                    <div class="timer-label">Cronômetro de Cozinha</div>
+                    <div class="timer-display" id="timer-display">${formatTime(timerRemainSec)}</div>
+
+                    <div class="timer-presets">
+                        ${[3, 5, 10, 15].map(m => `
+                            <button class="preset-btn ${timerTotalSec === m * 60 ? 'active' : ''}" data-min="${m}" onclick="setPreset(${m})">${m} min</button>
+                        `).join('')}
+                    </div>
+
+                    <div class="timer-controls">
+                        <button class="btn btn-amber" id="timer-toggle" onclick="toggleTimer()">
+                            ${timerRunning ? '⏸ Pausar' : '▶ Iniciar'}
+                        </button>
+                        <button class="btn btn-saved" style="width:auto;padding:11px 16px;" onclick="resetTimer()">↺ Zerar</button>
+                    </div>
+                </div>
+
+                <div class="cards-list">
+                    ${METODOS_PREPARO.map(m => `
+                        <article class="card">
+                            <div class="card-header">
+                                <div class="card-title-wrap">
+                                    <div class="card-emoji">${m.emoji}</div>
+                                    <div>
+                                        <h3 class="card-title">${m.nome}</h3>
+                                        <p class="card-sub">Sugestão: ${m.tempo} min</p>
+                                    </div>
+                                </div>
+                                <button class="preset-btn" style="color:var(--moss-900);background:var(--moss-100);border-color:var(--moss-200);"
+                                        onclick="setPreset(${m.tempo}); window.scrollTo({top:0, behavior:'smooth'});">
+                                    Usar Timer
+                                </button>
+                            </div>
+                            <p style="font-size:0.79rem;color:var(--moss-700);margin-bottom:8px;"><strong>Indicado para:</strong> ${m.indicado}</p>
+                            <ol class="protocol-steps" style="margin-bottom:0;">
+                                ${m.passos.map((p, i) => `
+                                    <li>
+                                        <span class="step-num">${i + 1}</span>
+                                        <span>${p}</span>
+                                    </li>
+                                `).join('')}
+                            </ol>
+                        </article>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        /* ============================================================
+           ABA 4: MINHA CURA (PERSISTENTE + BARRA DE PROGRESSO)
+        ============================================================ */
+        function renderMinhaCura(container) {
+            const totalSteps = savedProtocols.reduce((acc, p) => acc + p.steps.length, 0);
+            const doneSteps = savedProtocols.reduce((acc, p) => acc + p.steps.filter(s => s.feito).length, 0);
+            const percent = totalSteps === 0 ? 0 : Math.round((doneSteps / totalSteps) * 100);
+
+            container.innerHTML = `
+                <span class="eyebrow eyebrow-moss">Acompanhamento Diário</span>
+                <h2 class="section-title">Minha Cura</h2>
+                <p class="section-subtitle">Marque suas etapas diárias. Tudo fica salvo no seu dispositivo.</p>
+
+                <div class="progress-card">
+                    <div class="progress-top">
+                        <span>Progresso das doses e etapas</span>
+                        <span>${doneSteps}/${totalSteps} (${percent}%)</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:${percent}%;"></div>
+                    </div>
+                </div>
+
+                ${savedProtocols.length === 0 ? `
+                    <div class="empty-state">
+                        <span class="emoji">🌿</span>
+                        Nenhum protocolo salvo ainda.<br>
+                        Vá até a aba <strong>Origem</strong> e clique em <strong>Salvar na Minha Cura</strong> para acompanhar seu tratamento natural.
+                    </div>
+                ` : `
+                    <div class="cards-list">
+                        ${savedProtocols.map(p => `
+                            <article class="card">
+                                <div class="card-header">
+                                    <div class="card-title-wrap">
+                                        <div class="card-emoji">${p.emoji}</div>
+                                        <div>
+                                            <h3 class="card-title">${p.titulo}</h3>
+                                            <p class="card-sub">${p.steps.filter(s => s.feito).length} de ${p.steps.length} etapas concluídas</p>
+                                        </div>
+                                    </div>
+                                    <button class="btn-danger-outline" onclick="toggleSaveProtocol('${p.id}')">Remover</button>
+                                </div>
+
+                                ${p.steps.map((st, idx) => `
+                                    <div class="check-item ${st.feito ? 'done' : ''}" onclick="toggleStepDone('${p.id}', ${idx})">
+                                        <div class="check-box">${st.feito ? '✓' : ''}</div>
+                                        <div class="check-text">${st.texto}</div>
+                                    </div>
+                                `).join('')}
+                            </article>
+                        `).join('')}
+                    </div>
+                `}
+            `;
+        }
+
+        function toggleStepDone(protocolId, stepIdx) {
+            const p = savedProtocols.find(item => item.id === protocolId);
+            if (!p) return;
+            p.steps[stepIdx].feito = !p.steps[stepIdx].feito;
+            persistData();
+            renderMinhaCura(document.getElementById('app-content'));
+        }
+
+        // Inicialização
+        window.onload = function () {
+            updateBadge();
+            renderTab();
+        };
+    </script>
+</body>
+</html>
+```
